@@ -4,32 +4,34 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Time Capsule Tapes — Design study</title>
-<meta name="description" content="The design work behind Time Capsule Tapes, gathered in one place: the website, the design system, PetrusCMS, and the card engine." />
+<meta name="description" content="The design work behind Time Capsule Tapes, gathered in one place: the website, the design system, PetrusCMS, and the card engine. Encode the taste once. Let AI do the repetition." />
 <meta property="og:title" content="Time Capsule Tapes — Design study" />
 <meta property="og:description" content="Encode the taste once. Let AI do the repetition. The design work behind a documentary photography studio in Malta." />
-<meta property="og:image" content="docs/assets/study/hero.jpg" />
+<meta property="og:image" content="docs/assets/hero.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,400;0,500;0,700;1,400&family=Chivo+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
 /* ════════════════════════════════════════════════════════════════
    TIME CAPSULE TAPES — DESIGN STUDY (one page)
-   Tokens and atmosphere lifted from docs/design-standard.html:
-   Chivo + Chivo Mono, a warm fabric gradient canvas, film grain,
-   a soft vignette, one oxide accent, and the paper ⇄ ink inversion.
-   This page reproduces README.md, not a new design language.
+   Canvas, type, grain, vignette and the paper⇄ink dual mode are
+   lifted verbatim from docs/design-standard.html. This page
+   reproduces README.md; the banners, diagrams and gallery are the
+   studio's own rendered assets, shown at full resolution.
    ════════════════════════════════════════════════════════════════ */
 :root{
   --sans:"Chivo","Helvetica Neue",Arial,sans-serif;
   --mono:"Chivo Mono",ui-monospace,monospace;
 
   --paper:#F4ECDC; --paper-2:rgba(244,236,220,.82); --paper-3:rgba(244,236,220,.52);
-  --line-paper:rgba(244,236,220,.26);
-  --ink:#241F18; --ink-2:#574E40; --ink-3:#8A8071; --line-ink:rgba(36,31,24,.20);
+  --line-paper:rgba(244,236,220,.24);
+  --ink:#241F18; --ink-2:#574E40; --ink-3:#8A8071; --line-ink:rgba(36,31,24,.18);
   --red:#9E2A14; --stone:#E7DECC;
 
-  --maxw:1160px;
-  --gut:clamp(22px,4.2vw,76px);
+  --maxw:1180px;
+  --gut:clamp(22px,4.4vw,84px);
   --ease:cubic-bezier(.22,.65,.18,1);
   --quint:cubic-bezier(.22,1,.36,1);
 
@@ -49,15 +51,17 @@ a{color:inherit;text-decoration:none}
 [data-mode="light"] .bg-stone{opacity:1}
 .grain{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.vig{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(130% 120% at 50% 36%,transparent 56%,rgba(40,10,4,.30));transition:background .9s var(--ease)}
+.vig{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(130% 120% at 50% 34%,transparent 54%,rgba(40,10,4,.32));transition:background .9s var(--ease)}
 [data-mode="light"] .vig{background:radial-gradient(130% 120% at 50% 40%,transparent 60%,rgba(60,46,22,.16))}
 [data-mode="light"]{--text:var(--ink);--text-2:var(--ink-2);--text-3:var(--ink-3);--line:var(--line-ink)}
 
-/* ───── shell ───── */
+/* ───── shell & primitives ───── */
 .wrap{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
-.kick{font-family:var(--mono);font-weight:500;font-size:clamp(.62rem,.74vw,.72rem);letter-spacing:.26em;text-transform:uppercase;color:var(--text-3)}
-.body{font-weight:400;font-size:clamp(1.05rem,1rem + 0.3vw,1.2rem);line-height:1.68;color:var(--text-2);max-width:64ch}
-.body+.body{margin-top:1.1em}
+.prose{max-width:62ch}
+.prose p{font-weight:400;font-size:clamp(1.05rem,1rem + 0.35vw,1.22rem);line-height:1.66;color:var(--text-2)}
+.prose p+p{margin-top:1.05em}
+.prose strong{color:var(--text);font-weight:700}
+.prose code,.sec-note code{font-family:var(--mono);font-size:.84em;background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--text);padding:1px 6px;border-radius:3px}
 
 /* mode toggle */
 .toggle{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;flex:0 0 auto;
@@ -69,88 +73,96 @@ a{color:inherit;text-decoration:none}
 [data-mode="light"] .toggle button.on{background:var(--ink);color:var(--stone)}
 
 /* ───── masthead ───── */
-.masthead{padding:clamp(80px,11vw,140px) 0 clamp(56px,7vw,88px)}
-.wordmark{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-weight:700;
-  font-size:clamp(11px,1vw,13px);letter-spacing:.3em;white-space:nowrap;margin-bottom:26px}
+.masthead{padding:clamp(88px,12vw,150px) 0 clamp(20px,3vw,34px)}
+.wordmark{display:flex;width:max-content;align-items:center;gap:11px;font-family:var(--mono);font-weight:700;
+  font-size:clamp(11px,1vw,13px);letter-spacing:.3em;white-space:nowrap;margin-bottom:clamp(30px,4vw,46px)}
 .wordmark .dash{height:1.5px;width:26px;background:currentColor;display:inline-block}
-.eyebrow{display:inline-flex;align-items:center;gap:11px}
+.eyebrow{display:inline-flex;align-items:center;gap:11px;font-family:var(--mono);font-weight:500;
+  font-size:clamp(.64rem,.78vw,.74rem);letter-spacing:.26em;text-transform:uppercase;color:var(--text-3)}
 .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 22%,transparent)}
-h1{font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:-.018em;line-height:.92;
-  font-size:clamp(2.6rem,6.6vw,5.4rem);margin:22px 0 0;max-width:15ch;text-wrap:balance}
-.lede{color:var(--text-2);font-size:clamp(1.05rem,1rem + 0.3vw,1.25rem);line-height:1.6;max-width:56ch;margin-top:24px}
-.mh-links{display:flex;gap:clamp(20px,3vw,40px);flex-wrap:wrap;margin-top:clamp(30px,4vw,44px)}
+h1{font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:-.02em;line-height:.9;
+  font-size:clamp(2.7rem,7.2vw,6rem);margin:clamp(20px,2.6vw,30px) 0 0;max-width:16ch;text-wrap:balance}
+.lede{color:var(--text-2);font-size:clamp(1.1rem,1rem + 0.4vw,1.34rem);line-height:1.58;max-width:58ch;margin-top:clamp(22px,2.6vw,30px)}
+.lede strong{color:var(--text);font-weight:700}
+.mh-links{display:flex;gap:clamp(20px,3vw,42px);flex-wrap:wrap;margin-top:clamp(30px,4vw,46px)}
 
-/* signature CTA */
+/* signature CTA — mono label + growing rule */
 .cta{display:inline-flex;align-items:center;gap:14px;font-family:var(--mono);font-weight:500;font-size:.74rem;
   letter-spacing:.2em;text-transform:uppercase;color:var(--text);cursor:pointer;transition:gap .4s var(--ease)}
 .cta i{display:block;width:24px;height:1px;background:currentColor;transition:width .4s var(--ease)}
-.cta:hover{gap:18px}.cta:hover i{width:34px}
+.cta:hover{gap:18px}.cta:hover i{width:36px}
 
 /* ───── section scaffold ───── */
-section{margin-top:clamp(72px,9vw,120px)}
+section{margin-top:clamp(72px,9vw,124px)}
 .sec-tag{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
-  color:var(--text);display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  color:var(--text);display:flex;align-items:center;gap:14px;margin-bottom:22px}
 .sec-tag::before{content:attr(data-n);color:var(--red)}
+.sec-tag.plain::before{display:none}
 .sec-tag::after{content:"";flex:1;height:1px;background:var(--line)}
-.sec-title{font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:-.012em;line-height:.98;
-  font-size:clamp(1.9rem,3.6vw,3.1rem);margin-bottom:20px;max-width:20ch;text-wrap:balance}
-.sec-note{color:var(--text-2);font-size:1.02rem;line-height:1.6;max-width:66ch;margin-bottom:0}
-.sec-note code,.body code{font-family:var(--mono);font-size:.86em;background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--text);padding:1px 6px;border-radius:3px}
+.sec-title{font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:-.014em;line-height:.98;
+  font-size:clamp(1.9rem,3.8vw,3.2rem);margin-bottom:26px;max-width:20ch;text-wrap:balance}
+.sec-note{color:var(--text-2);font-size:1.04rem;line-height:1.6;max-width:64ch}
 
-/* ───── what's inside grid ───── */
-.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:18px;margin-top:36px}
-.principle{border:1px solid var(--line);padding:26px 24px 28px;background:color-mix(in srgb,var(--text) 3%,transparent)}
-.principle .n{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;color:var(--red);text-transform:uppercase}
-.principle h4{font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:-.005em;
-  font-size:1.32rem;line-height:1.05;margin:16px 0 12px}
-.principle p{font-size:.97rem;line-height:1.55;color:var(--text-2)}
+/* ───── what is inside ───── */
+.inside{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:1px;margin-top:clamp(30px,4vw,44px);
+  background:var(--line);border:1px solid var(--line)}
+.inside .cell{padding:28px 26px 32px;background:transparent;background-color:color-mix(in srgb,var(--text) 3%,transparent)}
+.inside .n{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;color:var(--red);text-transform:uppercase}
+.inside h4{font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:-.006em;
+  font-size:1.3rem;line-height:1.06;margin:16px 0 12px}
+.inside p{font-size:.98rem;line-height:1.55;color:var(--text-2)}
 
-/* ───── piece sections ───── */
-.piece{margin-top:clamp(40px,5vw,60px);display:grid;gap:clamp(28px,4vw,44px)}
-.piece-plate{border:1px solid var(--line);overflow:hidden;background:color-mix(in srgb,var(--text) 3%,transparent);
-  box-shadow:0 40px 100px -50px rgba(20,6,2,.6)}
-.piece-plate img{width:100%;display:block}
-.plate-cap{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);
-  margin-top:10px;display:block}
-.plate-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:720px){.plate-pair{grid-template-columns:1fr}}
-.piece-body{max-width:70ch}
-.piece-cta{margin-top:clamp(22px,3vw,30px)}
+/* ───── image plates ───── */
+.piece{margin-top:0}
+.plate{margin-top:clamp(38px,5.2vw,64px)}
+.plate:first-child{margin-top:0}
+.plate img{width:100%;height:auto;border-radius:14px;
+  filter:drop-shadow(0 34px 60px rgba(20,6,2,.46)) drop-shadow(0 4px 12px rgba(20,6,2,.3))}
+[data-mode="light"] .plate img{filter:drop-shadow(0 30px 56px rgba(60,40,20,.26)) drop-shadow(0 3px 10px rgba(60,40,20,.16))}
+.plate figcaption{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text-3);margin-top:15px;display:flex;align-items:center;gap:12px}
+.plate figcaption::before{content:"";width:22px;height:1px;background:var(--red);flex:0 0 auto}
+/* prose that follows a banner or plate */
+.after{margin-top:clamp(34px,4.6vw,54px)}
+.piece-cta{margin-top:clamp(26px,3.4vw,38px)}
+/* the design-system sub-run of screenshots */
+.subhead{font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:1.04;
+  font-size:clamp(1.3rem,2vw,1.7rem);max-width:22ch;margin-top:clamp(34px,4.6vw,54px)}
 
-/* ───── repository (docwin) ───── */
-.docwin{margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden;
-  background:#1C1109;box-shadow:0 40px 100px -50px rgba(20,6,2,.6),0 0 0 1px rgba(244,236,220,.04) inset;
-  --text:var(--paper);--text-2:var(--paper-2);--text-3:var(--paper-3);--line:var(--line-paper)}
-.docwin .bar{display:flex;align-items:center;gap:14px;padding:13px 18px;background:rgba(20,6,2,.6);border-bottom:1px solid rgba(244,236,220,.12)}
+/* ───── repository (dark code window) ───── */
+.docwin{margin-top:clamp(28px,3.6vw,40px);border-radius:13px;overflow:hidden;background:#1C1109;
+  box-shadow:0 44px 100px -46px rgba(20,6,2,.62),0 0 0 1px rgba(244,236,220,.05) inset}
+.docwin .bar{display:flex;align-items:center;gap:14px;padding:13px 18px;background:rgba(20,6,2,.55);border-bottom:1px solid rgba(244,236,220,.1)}
 .docwin .lights{display:flex;gap:8px}
 .docwin .lights i{width:11px;height:11px;border-radius:50%;display:block}
 .docwin .lights i:nth-child(1){background:#9E2A14}.docwin .lights i:nth-child(2){background:#C98A3A}.docwin .lights i:nth-child(3){background:#5E7B4E}
-.docwin .fname{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;color:rgba(244,236,220,.7);text-transform:uppercase}
-.docbody{padding:clamp(22px,4vw,34px) clamp(20px,4vw,30px);color:var(--paper-2);overflow-x:auto}
-.tree{font-family:var(--mono);font-size:.86rem;line-height:1.85;white-space:pre;color:rgba(244,236,220,.82)}
+.docwin .fname{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;color:rgba(244,236,220,.66);text-transform:uppercase}
+.docbody{padding:clamp(24px,4vw,36px) clamp(20px,4vw,34px);overflow-x:auto}
+.tree{font-family:var(--mono);font-size:clamp(.76rem,1.4vw,.9rem);line-height:1.9;white-space:pre;color:rgba(244,236,220,.8)}
 .tree .dir{color:#F4ECDC;font-weight:700}
-.tree .cmt{color:rgba(244,236,220,.42)}
+.tree .cmt{color:rgba(244,236,220,.4)}
 
 /* ───── colophon ───── */
-.colophon{margin-top:clamp(80px,10vw,130px);padding:clamp(36px,5vw,52px) 0 clamp(60px,8vw,90px);border-top:1px solid var(--line)}
-.col-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(30px,5vw,60px)}
+.colophon{margin-top:clamp(80px,10vw,140px);padding:clamp(40px,5vw,58px) 0 clamp(64px,8vw,96px);border-top:1px solid var(--line)}
+.col-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(30px,5vw,64px)}
 @media(max-width:760px){.col-grid{grid-template-columns:1fr}}
-.col-grid p{font-size:.94rem;line-height:1.62;color:var(--text-2);max-width:52ch}
-.col-grid p+p{margin-top:14px}
-.col-mail{margin-top:20px;font-family:var(--mono);font-size:.78rem;letter-spacing:.1em}
-.col-mail a{color:var(--text);border-bottom:1px solid var(--line)}
-.use-note{font-size:.84rem;line-height:1.6;color:var(--text-3)}
-.use-note+.use-note{margin-top:10px}
-footer.fnote{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
+.col-grid p{font-size:.96rem;line-height:1.64;color:var(--text-2);max-width:54ch}
+.col-grid p+p{margin-top:15px}
+.col-grid a{color:var(--text);border-bottom:1px solid var(--line);transition:border-color .3s}
+.col-grid a:hover{border-color:var(--red)}
+.col-mail{margin-top:22px;font-family:var(--mono);font-size:.8rem;letter-spacing:.08em}
+.use-note{font-size:.86rem;line-height:1.62;color:var(--text-3);max-width:46ch}
+.use-note+.use-note{margin-top:12px}
+footer.fnote{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);
   font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);
   display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 /* ───── entrances ───── */
-[data-reveal]{opacity:0;transform:translateY(18px);filter:blur(2px);transition:opacity .8s var(--quint),transform .8s var(--quint),filter .8s var(--quint)}
+[data-reveal]{opacity:0;transform:translateY(20px);filter:blur(3px);transition:opacity .85s var(--quint),transform .85s var(--quint),filter .85s var(--quint)}
 [data-reveal].in{opacity:1;transform:none;filter:none}
 @media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;filter:none;transition:none}}
 
-@media(max-width:560px){.mh-links{flex-direction:column;gap:16px}}
+@media(max-width:560px){.mh-links{flex-direction:column;gap:16px}.plate img{border-radius:10px}}
 </style>
 </head>
 <body>
@@ -167,112 +179,130 @@ footer.fnote{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
 <div class="wrap">
 
   <!-- MASTHEAD -->
-  <div class="masthead">
+  <header class="masthead">
     <div class="wordmark">TIME <span class="dash"></span> CAPSULE <span class="dash"></span> TAPES</div>
-    <div class="kick eyebrow" data-reveal><span class="dot"></span> Portfolio · Design study</div>
+    <div class="eyebrow" data-reveal><span class="dot"></span> Portfolio · Design study</div>
     <h1 data-reveal>Encode the taste once. Let AI do the repetition.</h1>
-    <p class="lede" data-reveal><strong style="color:var(--text);font-weight:700">Time Capsule Tapes</strong> is a documentary photography studio in Malta. This page is the design work behind it, gathered in one place — the exact content of the repository's README, laid out on the studio's own canvas.</p>
-    <div class="mh-links" data-reveal>
+    <p class="lede" data-reveal><strong>Time Capsule Tapes</strong> is a documentary photography studio in Malta. This page gathers the design work behind it in one place — the same content as the repository README, laid out on the studio's own canvas.</p>
+    <nav class="mh-links" data-reveal>
       <a class="cta" href="https://timecapsuletapes.com" target="_blank" rel="noopener">Live site <i></i></a>
       <a class="cta" href="docs/design-standard.html">Design standard <i></i></a>
       <a class="cta" href="cards/index.html">Card studio <i></i></a>
       <a class="cta" href="https://github.com/pietro-works/TCT" target="_blank" rel="noopener">Repository <i></i></a>
-    </div>
-  </div>
+    </nav>
+  </header>
 
-  <!-- 01 THROUGH-LINE -->
+  <!-- 01 THE THROUGH-LINE -->
   <section data-reveal>
     <div class="sec-tag" data-n="01">The through-line</div>
     <div class="sec-title">One method, three pieces.</div>
-    <div class="body">
+    <div class="prose">
       <p>Write the taste down once, with enough precision that a machine can carry it. Then spend human attention only on the decisions that actually need a person. A photographer should be choosing pictures, not nudging the same margin across twenty files.</p>
-      <p>The method looks the same in all three pieces on this page. A small, strict system sits at the centre; everything else is generated from it. The website, the content tool and the editing layer were each built so that changing one rule updates everything downstream. The banners below make the point literally — they were rendered from the brand's own stylesheet, so they are not a picture of the system. They are the system, run once more.</p>
+      <p>The method looks the same in all three pieces here. A small, strict system sits at the centre; everything else is generated from it. The website, the content tool and the editing layer were each built so that changing one rule updates everything downstream. The banners below make the point literally — they were rendered from the brand's own stylesheet, so they are not a picture of the system. They are the system, run once more.</p>
       <p>What that buys is pace. When the rules live in one place, a new section, a new card, or a whole new colour mode is a small edit instead of a long afternoon. The studio could move quickly without the work drifting out of character.</p>
     </div>
   </section>
 
-  <!-- 02 WHAT'S INSIDE -->
+  <!-- 02 WHAT IS INSIDE -->
   <section data-reveal>
     <div class="sec-tag" data-n="02">What is inside</div>
     <div class="sec-title">Four pieces, one system.</div>
-    <div class="principles">
-      <div class="principle"><span class="n">01</span><h4>The website</h4><p>A documentary brand that reads as a warm archive caught on film.</p></div>
-      <div class="principle"><span class="n">02</span><h4>The design system</h4><p>One file that holds every colour, type and motion decision, with a copy-ready standard at the end.</p></div>
-      <div class="principle"><span class="n">03</span><h4>PetrusCMS</h4><p>A database-free content manager built into the site, so the owner edits in place and nothing depends on a platform.</p></div>
-      <div class="principle"><span class="n">04</span><h4>The card engine</h4><p>A studio that turns one spreadsheet into print-ready social cards in every format the brand uses.</p></div>
+    <div class="inside">
+      <div class="cell"><span class="n">01</span><h4>The website</h4><p>A documentary brand that reads as a warm archive caught on film.</p></div>
+      <div class="cell"><span class="n">02</span><h4>The design system</h4><p>One file that holds every colour, type and motion decision, with a copy-ready standard at the end.</p></div>
+      <div class="cell"><span class="n">03</span><h4>PetrusCMS</h4><p>A database-free content manager built into the site, so the owner edits in place and nothing depends on a platform.</p></div>
+      <div class="cell"><span class="n">04</span><h4>The card engine</h4><p>A studio that turns one spreadsheet into print-ready social cards in every format the brand uses.</p></div>
     </div>
   </section>
 
-  <!-- 03 THE WEBSITE -->
-  <section data-reveal>
-    <div class="sec-tag" data-n="03">01 · The website</div>
-    <div class="sec-title">A documentary brand, built to move fast.</div>
-    <div class="piece">
-      <figure class="piece-plate"><img src="docs/assets/study/banner-web.jpg" alt="The website — a documentary brand, built to move fast" loading="lazy" width="1200" height="675" /></figure>
-      <div class="piece-body body">
-        <p>The site is built to feel like a warm archive on film rather than a tech product. The canvas is a warm fabric gradient over a deep red, never flat black. Fine grain sits over everything at soft light. Headlines are set in Chivo, uppercase and tight. Metadata reads like a contact sheet in Chivo Mono. One oxide red does all the accenting.</p>
-        <p>The move a visitor actually feels is the background. Full-bleed photographs cross-fade from section to section as you scroll, and the type recolours with them — warm paper over the dark sections, warm ink over the limestone ones. The identity holds in both modes because only the text tokens change. The grain, the vignette and the layout stay put.</p>
-        <p>It moved quickly because the look was written down before it was built. Spacing, type scale, easing and the accent treatment were fixed once, so each new section was an assembly job, not a fresh negotiation. The full standard is next.</p>
-      </div>
-      <div class="piece-cta"><a class="cta" href="https://timecapsuletapes.com" target="_blank" rel="noopener">Live at timecapsuletapes.com <i></i></a></div>
+  <!-- THE WEBSITE -->
+  <section>
+    <figure class="plate" data-reveal>
+      <img src="docs/assets/banner-web.png" alt="01 · The website — a documentary brand, built to move fast" width="1800" height="1013" loading="lazy" />
+    </figure>
+    <div class="prose after" data-reveal>
+      <p>The site is built to feel like a warm archive on film rather than a tech product. The canvas is a warm fabric gradient over a deep red, never flat black. Fine grain sits over everything at soft light. Headlines are set in Chivo, uppercase and tight. Metadata reads like a contact sheet in Chivo Mono. One oxide red does all the accenting.</p>
+      <p>The move a visitor actually feels is the background. Full-bleed photographs cross-fade from section to section as you scroll, and the type recolours with them — warm paper over the dark sections, warm ink over the limestone ones. The identity holds in both modes because only the text tokens change. The grain, the vignette and the layout stay put.</p>
+      <p>It moved quickly because the look was written down before it was built. Spacing, type scale, easing and the accent treatment were fixed once, so each new section was an assembly job, not a fresh negotiation.</p>
     </div>
+    <div class="piece-cta" data-reveal><a class="cta" href="https://timecapsuletapes.com" target="_blank" rel="noopener">Live at timecapsuletapes.com <i></i></a></div>
   </section>
 
   <!-- THE DESIGN SYSTEM -->
-  <section data-reveal>
-    <div class="sec-tag" data-n="—">The design system</div>
-    <div class="sec-title">The source, not a picture of it.</div>
-    <div class="piece">
-      <figure class="piece-plate"><img src="docs/assets/study/design-standard.jpg" alt="The Time Capsule Tapes design standard, dark mode" loading="lazy" width="1200" height="604" /></figure>
-      <div class="piece-body body">
-        <p>The whole brand lives in a single page. It names the exact palette and tokens, the two type families and their scale, spacing, the signature accent, the motion easing, and the anti-patterns to avoid. At the end it carries the written standard as copyable text, so a designer or an assistant can lift the rules verbatim instead of guessing from screenshots.</p>
-        <p>This is the part that makes the pace possible. The colours and type in the banners on this page were pulled from these exact values. Change a token in the standard and the next render inherits it. The standard is the source, the rest is output.</p>
-        <p>The brand is dual by construction. Most of the site is warm paper over the dark fabric gradient; the limestone sections invert to warm ink. Only the text tokens swap. The grain, the vignette and the layout never move — here is one section in both modes, split down the diagonal.</p>
-      </div>
-      <div class="plate-pair">
-        <figure class="piece-plate"><img src="docs/assets/study/modes-compare.jpg" alt="The same section in both modes, split diagonally: paper on dark, ink on limestone" loading="lazy" width="800" height="678" /></figure>
-        <figure class="piece-plate"><img src="docs/assets/study/design-md.jpg" alt="The written DESIGN.md standard, embedded as a copyable code window at the end of the page" loading="lazy" width="800" height="562" /></figure>
-      </div>
-      <div class="piece-cta"><a class="cta" href="docs/design-standard.html">Open the design standard <i></i></a></div>
+  <section>
+    <figure class="plate" data-reveal>
+      <img src="docs/assets/banner-ds.png" alt="The design system — one standard, every pixel accountable to it" width="1800" height="1013" loading="lazy" />
+    </figure>
+    <div class="prose after" data-reveal>
+      <p>The whole brand lives in a single page. It names the exact palette and tokens, the two type families and their scale, spacing, the signature accent, the motion easing, and the anti-patterns to avoid. At the end it carries the written standard as copyable text, so a designer or an assistant can lift the rules verbatim instead of guessing from screenshots.</p>
+      <p>This is the part that makes the pace possible. The colours and type in the banners on this page were pulled from these exact values. Change a token in the standard and the next render inherits it. The standard is the source, the rest is output.</p>
     </div>
+    <figure class="plate" data-reveal>
+      <img src="docs/assets/design-standard.png" alt="The Time Capsule Tapes design standard, dark mode" width="1848" height="930" loading="lazy" />
+      <figcaption>docs/design-standard.html · dark mode</figcaption>
+    </figure>
+    <p class="subhead" data-reveal>Dual by construction. Only the text tokens swap.</p>
+    <div class="prose after" data-reveal>
+      <p>Most of the site is warm paper over the dark fabric gradient; the limestone sections invert to warm ink. The grain, the vignette and the layout never move — here is one section in both modes, split down the diagonal, and the written standard embedded as a copyable code window at the end of the page.</p>
+    </div>
+    <figure class="plate" data-reveal>
+      <img src="docs/assets/modes-compare.png" alt="The same section in both modes, split diagonally: paper on dark, ink on limestone" width="1848" height="1564" loading="lazy" />
+      <figcaption>paper on dark · ink on limestone</figcaption>
+    </figure>
+    <figure class="plate" data-reveal>
+      <img src="docs/assets/design-md.png" alt="The written DESIGN.md standard, embedded as a copyable code window at the end of the page" width="1848" height="1298" loading="lazy" />
+      <figcaption>DESIGN.md · copy or download</figcaption>
+    </figure>
+    <div class="piece-cta" data-reveal><a class="cta" href="docs/design-standard.html">Open the design standard <i></i></a></div>
   </section>
 
-  <!-- 05 PETRUSCMS -->
-  <section data-reveal>
-    <div class="sec-tag" data-n="04">02 · PetrusCMS</div>
-    <div class="sec-title">An editing layer with no moving parts.</div>
-    <div class="piece">
-      <figure class="piece-plate"><img src="docs/assets/study/diagram-petrus.jpg" alt="PetrusCMS architecture: one JSON file, a read path and a write path" loading="lazy" width="1200" height="668" /></figure>
-      <div class="piece-body body">
-        <p>The site needed to be editable by its owner without handing the brand to a heavy platform. So the editing layer is a small content manager called Petrus, built into the site on flat files. No database, no framework, no build step.</p>
-        <p>There is one content file at the centre, <code>state.json</code>, and it describes everything dynamic on the page. The read path is plain: a visitor asks for a page, PHP renders it on the server with the saved state already in the HTML, so there is no flash of default content. The write path is just as plain. The owner unlocks the page, edits text and photographs in place, and saves. Each save writes the JSON and files the previous version into a history folder, so rolling back is a step backward rather than a restore. Uploaded photographs are never deleted, which means any old version can always point at its images.</p>
-        <p>Keeping it this small is the point. The moving parts are few and named: the render, the in-browser editor, the handful of endpoints for saving, uploading and history, and the one JSON file they all agree on. There is nothing to provision and nothing to keep patched.</p>
-      </div>
-      <div class="piece-cta"><a class="cta" href="docs/petruscms.md">Read how it's built <i></i></a></div>
+  <!-- PETRUSCMS -->
+  <section>
+    <figure class="plate" data-reveal>
+      <img src="docs/assets/banner-petrus.png" alt="02 · PetrusCMS — a database-free CMS, small enough to trust" width="1800" height="1013" loading="lazy" />
+    </figure>
+    <div class="prose after" data-reveal>
+      <p>The site needed to be editable by its owner without handing the brand to a heavy platform. So the editing layer is a small content manager called Petrus, built into the site on flat files. No database, no framework, no build step.</p>
     </div>
+    <figure class="plate" data-reveal>
+      <img src="docs/assets/diagram-petrus.png" alt="PetrusCMS architecture: one JSON file, a read path and a write path" width="1824" height="1016" loading="lazy" />
+      <figcaption>one JSON file · a read path and a write path</figcaption>
+    </figure>
+    <div class="prose after" data-reveal>
+      <p>There is one content file at the centre, <code>state.json</code>, and it describes everything dynamic on the page. The read path is plain: a visitor asks for a page, PHP renders it on the server with the saved state already in the HTML, so there is no flash of default content. The write path is just as plain. The owner unlocks the page, edits text and photographs in place, and saves. Each save writes the JSON and files the previous version into a history folder, so rolling back is a step backward rather than a restore. Uploaded photographs are never deleted, which means any old version can always point at its images.</p>
+      <p>Keeping it this small is the point. The moving parts are few and named: the render, the in-browser editor, the handful of endpoints for saving, uploading and history, and the one JSON file they all agree on. There is nothing to provision and nothing to keep patched.</p>
+    </div>
+    <div class="piece-cta" data-reveal><a class="cta" href="docs/petruscms.md">Read how it is built <i></i></a></div>
   </section>
 
-  <!-- 06 CARD ENGINE -->
-  <section data-reveal>
-    <div class="sec-tag" data-n="05">03 · The card engine</div>
-    <div class="sec-title">One row in, every format out.</div>
-    <div class="piece">
-      <figure class="piece-plate"><img src="docs/assets/study/diagram-pipeline.jpg" alt="Card engine pipeline: one spreadsheet in, forty on-brand cards out" loading="lazy" width="1200" height="547" /></figure>
-      <div class="piece-body body">
-        <p>Social posting is where a brand usually erodes, one off-template graphic at a time. The card engine removes that drift. It is a studio that reads one spreadsheet and lays out finished cards on the brand's real canvas.</p>
-        <p>The content is a single TSV. Forty lines today, across five themes and six card types, from short quotes to questions, field notes and calls to action. The renderer draws each line on a true 1080 pixel canvas and refits the headline so it never overflows. At the render step a few controls switch the output without touching the words: five aspect ratios, seven brand backgrounds, four layouts, a vignette toggle. Export gives a single card or the whole set as a zip, with the fonts embedded so the files look right anywhere.</p>
-        <p>The same renderer drives the studio preview and the export, so what you arrange is exactly what ships. It also produced every banner on this page, which is the cleanest test of the tool that there is.</p>
-      </div>
-      <figure class="piece-plate"><img src="docs/assets/study/gallery.jpg" alt="A round-robin of generated cards across themes, backgrounds and layouts" loading="lazy" width="1200" height="618" /></figure>
-      <div class="piece-cta"><a class="cta" href="cards/index.html">Try the card studio <i></i></a></div>
+  <!-- THE CARD ENGINE -->
+  <section>
+    <figure class="plate" data-reveal>
+      <img src="docs/assets/banner-cards.png" alt="03 · The card engine — one spreadsheet in, forty on-brand cards out" width="1800" height="1013" loading="lazy" />
+    </figure>
+    <div class="prose after" data-reveal>
+      <p>Social posting is where a brand usually erodes, one off-template graphic at a time. The card engine removes that drift. It is a studio that reads one spreadsheet and lays out finished cards on the brand's real canvas.</p>
     </div>
+    <figure class="plate" data-reveal>
+      <img src="docs/assets/diagram-pipeline.png" alt="Card engine pipeline: one spreadsheet in, forty on-brand cards out" width="1824" height="832" loading="lazy" />
+      <figcaption>one spreadsheet in · forty on-brand cards out</figcaption>
+    </figure>
+    <div class="prose after" data-reveal>
+      <p>The content is a single TSV. Forty lines today, across five themes and six card types, from short quotes to questions, field notes and calls to action. The renderer draws each line on a true 1080 pixel canvas and refits the headline so it never overflows. At the render step a few controls switch the output without touching the words: five aspect ratios, seven brand backgrounds, four layouts, a vignette toggle. Export gives a single card or the whole set as a zip, with the fonts embedded so the files look right anywhere.</p>
+      <p>The same renderer drives the studio preview and the export, so what you arrange is exactly what ships. It also produced every banner on this page, which is the cleanest test of the tool that there is.</p>
+    </div>
+    <figure class="plate" data-reveal>
+      <img src="docs/assets/gallery.png" alt="A round-robin of generated cards across themes, backgrounds and layouts" width="1824" height="938" loading="lazy" />
+      <figcaption>card engine · generated output</figcaption>
+    </figure>
+    <div class="piece-cta" data-reveal><a class="cta" href="cards/index.html">Try the card studio <i></i></a></div>
   </section>
 
-  <!-- 07 REPOSITORY -->
+  <!-- REPOSITORY -->
   <section data-reveal>
-    <div class="sec-tag" data-n="06">Repository</div>
-    <div class="sec-title">Structure.</div>
-    <p class="sec-note">To use the two live tools without cloning, this is exactly what's running: the design standard opens at <code>/docs/design-standard.html</code> and the card studio at <code>/cards/</code>.</p>
+    <div class="sec-tag" data-n="03">Repository</div>
+    <div class="sec-title">What is running.</div>
+    <p class="sec-note">The two live tools open without cloning: the design standard at <code>/docs/design-standard.html</code> and the card studio at <code>/cards/</code>.</p>
     <div class="docwin">
       <div class="bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">time-capsule-tapes /</span></div>
       <div class="docbody"><div class="tree">.
@@ -295,8 +325,8 @@ footer.fnote{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
   <div class="colophon" data-reveal>
     <div class="col-grid">
       <div>
-        <p>Type is <a href="https://fonts.google.com/specimen/Chivo" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">Chivo</a> and <a href="https://fonts.google.com/specimen/Chivo+Mono" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">Chivo Mono</a>. The accent is oxide red <code>#9E2A14</code> on a warm fabric gradient. Every banner, diagram and gallery image on this page was rendered from the brand's own HTML and CSS, then exported. No stock art, no generated imagery.</p>
-        <p>Design and build by <strong style="color:var(--text)">Pietro Impagliazzo</strong> for Time Capsule Tapes. Documentary family photography, based in Malta, available across Europe.</p>
+        <p>Type is <a href="https://fonts.google.com/specimen/Chivo" target="_blank" rel="noopener">Chivo</a> and <a href="https://fonts.google.com/specimen/Chivo+Mono" target="_blank" rel="noopener">Chivo Mono</a>. The accent is oxide red <code>#9E2A14</code> on a warm fabric gradient. Every banner, diagram and gallery image on this page was rendered from the brand's own HTML and CSS. No stock art, no generated imagery.</p>
+        <p>Design and build by <strong>Pietro Impagliazzo</strong> for Time Capsule Tapes. Documentary family photography, based in Malta, available across Europe.</p>
         <div class="col-mail"><a href="mailto:hello@timecapsuletapes.com">hello@timecapsuletapes.com</a></div>
       </div>
       <div>
@@ -329,7 +359,7 @@ document.documentElement.classList.remove('no-js');
   if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in');}); return; }
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-  },{threshold:.1});
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(e){io.observe(e);});
 })();
 </script>
