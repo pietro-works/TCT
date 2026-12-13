@@ -21,3 +21,4 @@ config.php
 
 # AI helper brief (keep out of the public repo)
 PUSH-WITH-AI.md
+.change-log.tsv
