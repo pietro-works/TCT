@@ -159,3 +159,9 @@ Design and build by **Pietro Impagliazzo** for Time Capsule Tapes. Documentary f
 ### Use
 
 The code in this repository is released under the [MIT License](LICENSE). The Time Capsule Tapes name, logo, photographs and written brand are not covered by that licence and remain the property of the studio. Borrow the engineering, not the identity.
+
+<div align="center">
+<a href="https://pietro.works"><img src="docs/pietro.webp" width="80" height="80" alt="Pietro Impagliazzo"></a>
+<br><br>
+<sub>Designed and built by <a href="https://pietro.works">Pietro Impagliazzo</a></sub>
+</div>
