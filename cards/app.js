@@ -13,19 +13,39 @@
   const LIGHT  = { limestone:1, sand:1 };
   /* mixed-mode rhythm: an 8-beat motif repeated across the set so the light
      limestone/sand plates and the photo plate stay evenly spaced */
-  const MIX = ["ember","deep","limestone","ember","oxblood","sand","ember","photo"];
+  const MIX = ["photo","deep","limestone","photo","ember","photo","oxblood","sand"];
   const BASE_HL = { quote:88, tip:62, cta:72, question:78, announcement:70, stat:150 };
   const RATIO_HL = {
     "16x9": { quote:82, tip:88, cta:96, question:84, announcement:86, stat:108 }
   };
   const PHOTO_TREATMENT = {
-    on:  { scrim:0.46, vig:0.26, tex:0 },
+    on:  { scrim:0.62, vig:0.26, tex:0 },
     off: { scrim:0,    vig:0,    tex:0 }
   };
 
   const PHOTO_KEY = "tct_photo_v1";
-  let photoSrc = "media/portrait.jpg";
-  try { const p = localStorage.getItem(PHOTO_KEY); if (p) photoSrc = p; } catch(e){}
+  /* the photographs on hand, and the part of each that has to stay in frame */
+  const PHOTOS = [["door","53% 30%"],["cloak","50% 12%"],["dusk","50% 60%"],["street","60% 60%"],["stairs","62% 50%"]];
+  let photoSrc = "";   // one picture chosen by hand takes over every photo card
+  try { photoSrc = localStorage.getItem(PHOTO_KEY) || ""; } catch(e){}
+  function photoHTML(i){
+    if (photoSrc) return '<img src="'+photoSrc+'" alt="" decoding="async">';
+    const p = PHOTOS[i % PHOTOS.length];
+    return '<img src="../show/img/'+p[0]+'-900.avif" alt="" decoding="async" style="object-position:'+p[1]+'">';
+  }
+
+  /* a change of format, ground or layout carries each card from where it was to where it goes */
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  function glide(change){
+    if (!document.startViewTransition || still.matches) { change(); return; }
+    const name = ()=> $$(".frame", grid).forEach(f=>{
+      const r = f.getBoundingClientRect();
+      f.style.viewTransitionName = r.bottom > -200 && r.top < innerHeight + 200 ? "card-"+f.dataset.i : "none";
+    });
+    name();
+    const t = document.startViewTransition(()=>{ change(); autofitAll(); scaleAll(); name(); });
+    t.finished.finally(()=> $$(".frame", grid).forEach(f=> f.style.viewTransitionName = ""));
+  }
 
   const SETTINGS_KEY = "tct_cards_settings_v1";
   const SETTINGS_FIELDS = ["ratio","bg","layout","theme","vignette"];
@@ -89,7 +109,7 @@
     const total = String(cards.length).padStart(2,"0");
     return (
       '<div class="card" data-type="'+d.type+'" data-id="'+d.id+'">' +
-        '<div class="photo"><img src="'+photoSrc+'" alt="" decoding="async"></div>' +
+        '<div class="photo">'+photoHTML(i)+'</div>' +
         '<div class="scrim"></div><div class="tex"></div><div class="vig"></div>' +
         '<div class="inner">' +
           '<div class="c-top">' +
@@ -412,7 +432,7 @@
       save(SETTINGS_KEY, pick(state, SETTINGS_FIELDS));
       closeSelects();
       syncDock();
-      if (ctl==="theme" || ctl==="bg") render(); else applyAll();
+      glide(ctl==="theme" || ctl==="bg" ? render : applyAll);
     });
     sel.addEventListener("keydown", (ev)=>{
       if (ev.key==="Escape"){ closeSelects(); if (trigger) trigger.focus(); return; }
