@@ -2,7 +2,7 @@
 
 The editor inside the Time Capsule Tapes site. There is no dashboard and no database. The owners press and hold the logo, sign in, and the page they are looking at opens for editing.
 
-[Try it on the page](https://pietro-works.github.io/TCT/#edit)
+[Try it on the page](https://pietro.works/in/content-automation/#edit)
 
 ## One file
 

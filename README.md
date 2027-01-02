@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://pietro-works.github.io/TCT/"><picture>
+<a href="https://pietro.works/in/content-automation/"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/open-still.webp">
   <source type="image/avif" srcset="docs/assets/open.avif">
   <img src="docs/assets/open-still.webp" width="100%" alt="Time Capsule Tapes. The opening photograph shrinks into the studio's website, the logo is held for three counts, and the page opens for editing.">
@@ -11,7 +11,7 @@
 Time Capsule Tapes photographs people and places in Malta.
 This is how their site gets edited, how their cards get made, and the design that holds both together.
 
-[See it move](https://pietro-works.github.io/TCT/) &nbsp;·&nbsp; [Card studio](https://pietro-works.github.io/TCT/cards/) &nbsp;·&nbsp; By [Pietro Impagliazzo](https://pietro.works)
+[See it move](https://pietro.works/in/content-automation/) &nbsp;·&nbsp; [Card studio](https://pietro.works/in/content-automation/cards/) &nbsp;·&nbsp; By [Pietro Impagliazzo](https://pietro.works)
 
 </div>
 
@@ -55,7 +55,7 @@ Four formats share one margin and one signature size, and the wide one has its o
   <img src="docs/assets/studio-still.webp" width="100%" alt="In the card studio, all the cards move from 4 by 5 to square to story together.">
 </picture>
 
-The studio holds forty lines. Change the format, ground or layout and all of them move at once. Press Edit to rewrite a line, add a photograph of your own, then take one card or the whole set as pictures. It runs in the browser and nothing you add leaves it. [Open it](https://pietro-works.github.io/TCT/cards/).
+The studio holds forty lines. Change the format, ground or layout and all of them move at once. Press Edit to rewrite a line, add a photograph of your own, then take one card or the whole set as pictures. It runs in the browser and nothing you add leaves it. [Open it](https://pietro.works/in/content-automation/cards/).
 
 <br>
 
@@ -69,7 +69,7 @@ The studio holds forty lines. Change the format, ground or layout and all of the
 </picture>
 </div>
 
-One card goes through colour, type, margins, depth and movement, and turns into each of them as you scroll. [Walk through it](https://pietro-works.github.io/TCT/docs/design-standard.html), or read the same rules with every number in [DESIGN.md](docs/DESIGN.md).
+One card goes through colour, type, margins, depth and movement, and turns into each of them as you scroll. [Walk through it](https://pietro.works/in/content-automation/docs/design-standard.html), or read the same rules with every number in [DESIGN.md](docs/DESIGN.md).
 
 <br>
 
