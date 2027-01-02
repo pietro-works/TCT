@@ -1,167 +1,107 @@
-<p align="center">
-  <img src="docs/assets/hero.png" alt="Time Capsule Tapes. Encode the taste once. Let AI do the repetition." width="100%">
-</p>
+<div align="center">
 
-<p align="center">
-  <strong>Time Capsule Tapes</strong> is a documentary photography studio in Malta.<br>
-  This repository is the design work behind it, gathered in one place.
-</p>
+<a href="https://pietro-works.github.io/TCT/"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/open-still.webp">
+  <source type="image/avif" srcset="docs/assets/open.avif">
+  <img src="docs/assets/open-still.webp" width="100%" alt="Time Capsule Tapes. The opening photograph shrinks into the studio's website, the logo is held for three counts, and the page opens for editing.">
+</picture></a>
 
-<p align="center">
-  <a href="https://timecapsuletapes.com">Live site</a>
-  &nbsp;·&nbsp;
-  <a href="docs/design-standard.html">Design standard</a>
-  &nbsp;·&nbsp;
-  <a href="cards/index.html">Card studio</a>
-</p>
+### Hold the logo. Change the page.
 
----
+Time Capsule Tapes photographs people and places in Malta.
+This is how their site gets edited, how their cards get made, and the design that holds both together.
 
-## The through-line
+[See it move](https://pietro-works.github.io/TCT/) &nbsp;·&nbsp; [Card studio](https://pietro-works.github.io/TCT/cards/) &nbsp;·&nbsp; By [Pietro Impagliazzo](https://pietro.works)
 
-Three bodies of work sit in this repository. They share one method.
+</div>
 
-Write the taste down once, with enough precision that a machine can carry it. Then spend human attention only on the decisions that actually need a person. A photographer should be choosing pictures, not nudging the same margin across twenty files.
+<br>
 
-The method looks the same in all three pieces. A small, strict system at the centre. Everything else generated from it. The website, the content tool, and the editing layer were each built so that changing one rule updates everything downstream. The banners on this page make the point literally. They were rendered from the brand's own stylesheet, so they are not a picture of the system. They are the system, run once more.
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/t-layers-dark.webp"><img src="docs/assets/t-layers-light.webp" height="28" alt="Five layers, no database"></picture></h3>
 
-What that buys is pace. When the rules live in one place, a new section, a new card, or a whole new colour mode is a small edit instead of a long afternoon. The studio could move quickly without the work drifting out of character.
+<div align="center">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/layers-still.webp">
+  <source type="image/avif" srcset="docs/assets/layers.avif">
+  <img src="docs/assets/layers-still.webp" width="100%" alt="The website comes apart into editing hooks, words, photograph, content file and a stack of earlier versions, then closes again.">
+</picture>
+</div>
 
----
+The editor is called PetrusCMS and it sits inside the page. The owners press the logo for five seconds, sign in, and type where the words already are. Every text, crop and running order goes into one file that weighs 42 KB.
 
-## What is inside
+Before a save, the live version is copied into the history. Going back is a button, and a replaced photograph is never deleted, so an old version still finds its pictures. [How it works](docs/petruscms.md).
 
-- **The website.** A documentary brand that reads as a warm archive caught on film.
-- **The design system.** One file that holds every colour, type and motion decision, with a copy-ready standard at the end.
-- **PetrusCMS.** A database-free content manager built into the site, so the owner edits in place and nothing depends on a platform.
-- **The social cards.** The design system at work. Write a line and it comes back as a finished card, in five formats.
+<br>
 
----
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/t-card-dark.webp"><img src="docs/assets/t-card-light.webp" height="28" alt="The same line makes a card"></picture></h3>
 
-## 1. The website
+<div align="center">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/card-still.webp">
+  <source type="image/avif" srcset="docs/assets/card.avif">
+  <img src="docs/assets/card-still.webp" width="62%" alt="The photograph and the headline leave the content file and become a card, which then changes from 4 by 5 to square, wide and story. The words find new line breaks each time.">
+</picture>
+</div>
 
-<p align="center">
-  <img src="docs/assets/banner-web.png" alt="The website" width="100%">
-</p>
+Four formats share one margin and one signature size, and the wide one has its own. The headline does the adjusting. It starts large and steps down three points at a time until it fits, so nobody nudges a line break.
 
-The site is built to feel like a warm archive on film rather than a tech product. The canvas is a warm fabric gradient over a deep red, never flat black. Fine grain sits over everything at soft light. Headlines are set in Chivo, uppercase and tight. Metadata reads like a contact sheet in Chivo Mono. One oxide red does all the accenting.
+<br>
 
-The move a visitor actually feels is the background. Full-bleed photographs cross-fade from section to section as you scroll, and the type recolours with them, warm paper over the dark sections and warm ink over the limestone ones. The identity holds in both modes because only the text tokens change. The grain, the vignette and the layout stay put.
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/t-studio-dark.webp"><img src="docs/assets/t-studio-light.webp" height="28" alt="Forty cards in step"></picture></h3>
 
-It moved quickly because the look was written down before it was built. Spacing, type scale, easing and the accent treatment were fixed once, so each new section was an assembly job, not a fresh negotiation. The full standard is the next section.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/studio-still.webp">
+  <source type="image/avif" srcset="docs/assets/studio.avif">
+  <img src="docs/assets/studio-still.webp" width="100%" alt="In the card studio, all the cards move from 4 by 5 to square to story together.">
+</picture>
 
-**Live at [timecapsuletapes.com](https://timecapsuletapes.com).**
+The studio holds forty lines. Change the format, ground or layout and all of them move at once. Press Edit to rewrite a line, add a photograph of your own, then take one card or the whole set as pictures. It runs in the browser and nothing you add leaves it. [Open it](https://pietro-works.github.io/TCT/cards/).
 
----
+<br>
 
-## The design system
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/t-rules-dark.webp"><img src="docs/assets/t-rules-light.webp" height="28" alt="The rules, written down"></picture></h3>
 
-<p align="center">
-  <img src="docs/assets/banner-ds.png" alt="The design system" width="100%">
-</p>
+<div align="center">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/standard-still.webp">
+  <source type="image/avif" srcset="docs/assets/standard.avif">
+  <img src="docs/assets/standard-still.webp" width="100%" alt="One card shows its colours, its light and dark modes, its type sizes, its margins in two formats and its movement curve.">
+</picture>
+</div>
 
-The whole brand lives in a single page. It names the exact palette and tokens, the two type families and their scale, spacing, the signature accent, the motion easing, and the anti-patterns to avoid. At the end it carries the written standard as copyable text, so a designer or an assistant can lift the rules verbatim instead of guessing from screenshots.
+One card goes through colour, type, margins, depth and movement, and turns into each of them as you scroll. [Walk through it](https://pietro-works.github.io/TCT/docs/design-standard.html), or read the same rules with every number in [DESIGN.md](docs/DESIGN.md).
 
-<p align="center">
-  <img src="docs/assets/design-standard.png" alt="The Time Capsule Tapes design standard, dark mode" width="100%">
-</p>
+<br>
 
-This is the part that makes the pace possible. The colours and type in the banners above were pulled from these exact values. Change a token in the standard and the next render inherits it. The standard is the source, the rest is output.
+### Run it
 
-The brand is dual by construction. Most of the site is warm paper over the dark fabric gradient; the limestone sections invert to warm ink. Only the text tokens swap. The grain, the vignette and the layout never move. Here is one section in both modes, split down the diagonal:
-
-<p align="center">
-  <img src="docs/assets/modes-compare.png" alt="The same section in both modes, split diagonally: paper on dark, ink on limestone" width="100%">
-</p>
-
-The page ends with the whole standard written out as copyable Markdown in a code window. Hand the file to a designer or an assistant and they lift the rules verbatim instead of guessing from screenshots.
-
-<p align="center">
-  <img src="docs/assets/design-md.png" alt="The written DESIGN.md standard, embedded as a copyable code window at the end of the page" width="100%">
-</p>
-
-**Open it: [docs/design-standard.html](docs/design-standard.html).** It is one self-contained file with a dark and a limestone mode.
-
----
-
-## 2. PetrusCMS
-
-<p align="center">
-  <img src="docs/assets/banner-petrus.png" alt="PetrusCMS" width="100%">
-</p>
-
-The site needed to be editable by its owner without handing the brand to a heavy platform. So the editing layer is a small content manager called Petrus, built into the site on flat files. No database, no framework, no build step.
-
-<p align="center">
-  <img src="docs/assets/diagram-petrus.png" alt="PetrusCMS architecture: one JSON file, a read path and a write path" width="100%">
-</p>
-
-There is one content file at the centre, `state.json`, and it describes everything dynamic on the page. The read path is plain. A visitor asks for a page, PHP renders it on the server with the saved state already in the HTML, so there is no flash of default content. The write path is just as plain. The owner unlocks the page, edits text and photographs in place, and saves. Each save writes the JSON and files the previous version into a history folder, so rolling back is a step backward rather than a restore. Uploaded photographs are never deleted, which means any old version can always point at its images.
-
-Keeping it this small is the point. The moving parts are few and named. The render, the in-browser editor, the handful of endpoints for saving, uploading and history, and the one JSON file they all agree on. There is nothing to provision and nothing to keep patched.
-
-**How it is built: [docs/petruscms.md](docs/petruscms.md).**
-
----
-
-## 3. The social cards
-
-<p align="center">
-  <img src="docs/assets/banner-cards.png" alt="The social cards: one design system, five formats" width="100%">
-</p>
-
-Social posting is where a brand usually erodes, one off-template graphic at a time. Here the design system does the laying out, so the drift never starts. Write a line and it comes back as a finished card on the brand's real canvas.
-
-<p align="center">
-  <img src="docs/assets/diagram-pipeline.png" alt="How a card is made: one line in, five formats out" width="100%">
-</p>
-
-There are forty lines today, across five themes and six card types, from short quotes to questions, field notes and calls to action. The renderer draws each one on a true 1080 pixel canvas and refits the headline so it never overflows. At the render step a few controls switch the output without touching the words: five aspect ratios, seven brand backgrounds, four layouts, a vignette toggle. Export gives a single card or the whole set as a zip, with the fonts embedded so the files look right anywhere.
-
-One line in, every format out. The same renderer drives the studio preview and the export, so what you arrange is exactly what ships. It also produced the banners at the top of each section here, which is the cleanest test of the tool that there is.
-
-<p align="center">
-  <img src="docs/assets/gallery.png" alt="A round-robin of generated cards across themes, backgrounds and layouts" width="100%">
-</p>
-
-**Try it: [cards/index.html](cards/index.html).** Pick a ratio, a background and a layout, edit any line in place, and export.
-
----
-
-## Repository
-
-```
-.
-├── README.md
-├── LICENSE
-├── cards/                  the card studio (open it in a browser)
-│   ├── index.html
-│   ├── app.js
-│   ├── styles.css
-│   ├── content.tsv         the 40 lines that become cards
-│   └── media/
-└── docs/
-    ├── design-standard.html   the full brand standard, one file
-    ├── petruscms.md           how the editing layer is built
-    └── assets/                rendered banners, diagrams and the card gallery
+```bash
+git clone https://github.com/pietro-works/TCT && cd TCT
+python3 -m http.server 8000
 ```
 
-To see the two live tools without cloning, enable GitHub Pages for this repository. The design standard then opens at `…github.io/time-capsule-tapes/docs/design-standard.html` and the card studio at `…github.io/time-capsule-tapes/cards/`.
+Then open `http://localhost:8000`. There is nothing to install or build. The type and the two small libraries behind the studio's export come from the web, so the first visit needs a connection.
 
----
+### What's inside
 
-## Colophon
+| | |
+|---|---|
+| [`index.html`](index.html), [`show/`](show) | the showcase page, with a small working copy of the editor |
+| [`cards/`](cards) | the card studio |
+| [`docs/design-standard.html`](docs/design-standard.html) | the design standard, shown on one card |
+| [`docs/DESIGN.md`](docs/DESIGN.md) | the same standard in writing |
+| [`docs/petruscms.md`](docs/petruscms.md) | how the editor works |
 
-Type is [Chivo](https://fonts.google.com/specimen/Chivo) and [Chivo Mono](https://fonts.google.com/specimen/Chivo+Mono). The accent is oxide red `#9E2A14` on a warm fabric gradient. The banners, diagrams, mode comparison and card gallery in this README were rendered from the brand's own HTML and CSS, then exported to webp. No stock art, no generated imagery.
+The site is live at [timecapsuletapes.com](https://timecapsuletapes.com) and its own code stays private. What is here is free to use under the [MIT licence](LICENSE), except the Time Capsule Tapes name, logo, photographs and texts, which belong to the studio.
 
-Design and build by **Pietro Impagliazzo** for Time Capsule Tapes. Documentary family photography, based in Malta, available across Europe. Get in touch at [hello@timecapsuletapes.com](mailto:hello@timecapsuletapes.com).
-
-### Use
-
-The code in this repository is released under the [MIT License](LICENSE). The Time Capsule Tapes name, logo, photographs and written brand are not covered by that licence and remain the property of the studio. Borrow the engineering, not the identity.
+<br>
 
 <div align="center">
 <a href="https://pietro.works"><img src="docs/pietro.webp" width="80" height="80" alt="Pietro Impagliazzo"></a>
-<br><br>
-<sub>Designed and built by <a href="https://pietro.works">Pietro Impagliazzo</a></sub>
+<br>
+<a href="https://pietro.works">Pietro Impagliazzo</a>
+<br>
+<sub><a href="mailto:amazing@pietro.works">amazing@pietro.works</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/pietro-works/">LinkedIn</a></sub>
+<br>
+<sub>Wrocław, Poland &nbsp;·&nbsp; <a href="https://pietro.works/cv/">CV</a> &nbsp;·&nbsp; <a href="https://pietro.works/in/brand-design/">Brand design</a></sub>
 </div>
