@@ -34,7 +34,7 @@ What that buys is pace. When the rules live in one place, a new section, a new c
 - **The website.** A documentary brand that reads as a warm archive caught on film.
 - **The design system.** One file that holds every colour, type and motion decision, with a copy-ready standard at the end.
 - **PetrusCMS.** A database-free content manager built into the site, so the owner edits in place and nothing depends on a platform.
-- **The card engine.** A studio that turns one spreadsheet into print-ready social cards in every format the brand uses.
+- **The social cards.** The design system at work. Write a line and it comes back as a finished card, in five formats.
 
 ---
 
@@ -104,21 +104,21 @@ Keeping it this small is the point. The moving parts are few and named. The rend
 
 ---
 
-## 3. The card engine
+## 3. The social cards
 
 <p align="center">
-  <img src="docs/assets/banner-cards.png" alt="The card engine" width="100%">
+  <img src="docs/assets/banner-cards.png" alt="The social cards: one design system, five formats" width="100%">
 </p>
 
-Social posting is where a brand usually erodes, one off-template graphic at a time. The card engine removes that drift. It is a studio that reads one spreadsheet and lays out finished cards on the brand's real canvas.
+Social posting is where a brand usually erodes, one off-template graphic at a time. Here the design system does the laying out, so the drift never starts. Write a line and it comes back as a finished card on the brand's real canvas.
 
 <p align="center">
-  <img src="docs/assets/diagram-pipeline.png" alt="Card engine pipeline: one spreadsheet in, forty on-brand cards out" width="100%">
+  <img src="docs/assets/diagram-pipeline.png" alt="How a card is made: one line in, five formats out" width="100%">
 </p>
 
-The content is a single TSV. Forty lines today, across five themes and six card types, from short quotes to questions, field notes and calls to action. The renderer draws each line on a true 1080 pixel canvas and refits the headline so it never overflows. At the render step a few controls switch the output without touching the words: five aspect ratios, seven brand backgrounds, four layouts, a vignette toggle. Export gives a single card or the whole set as a zip, with the fonts embedded so the files look right anywhere.
+There are forty lines today, across five themes and six card types, from short quotes to questions, field notes and calls to action. The renderer draws each one on a true 1080 pixel canvas and refits the headline so it never overflows. At the render step a few controls switch the output without touching the words: five aspect ratios, seven brand backgrounds, four layouts, a vignette toggle. Export gives a single card or the whole set as a zip, with the fonts embedded so the files look right anywhere.
 
-One row in, every format out. The same renderer drives the studio preview and the export, so what you arrange is exactly what ships. It also produced the banners at the top of each section here, which is the cleanest test of the tool that there is.
+One line in, every format out. The same renderer drives the studio preview and the export, so what you arrange is exactly what ships. It also produced the banners at the top of each section here, which is the cleanest test of the tool that there is.
 
 <p align="center">
   <img src="docs/assets/gallery.png" alt="A round-robin of generated cards across themes, backgrounds and layouts" width="100%">
@@ -134,7 +134,7 @@ One row in, every format out. The same renderer drives the studio preview and th
 .
 ├── README.md
 ├── LICENSE
-├── cards/                  the card engine (open it in a browser)
+├── cards/                  the card studio (open it in a browser)
 │   ├── index.html
 │   ├── app.js
 │   ├── styles.css

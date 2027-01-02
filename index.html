@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Time Capsule Tapes — Design study</title>
-<meta name="description" content="The design work behind Time Capsule Tapes, gathered in one place: the website, the design system, PetrusCMS, and the card engine. Encode the taste once. Let AI do the repetition." />
+<meta name="description" content="The design work behind Time Capsule Tapes, gathered in one place: the website, the design system, PetrusCMS, and the social cards. Encode the taste once. Let AI do the repetition." />
 <meta property="og:title" content="Time Capsule Tapes — Design study" />
 <meta property="og:description" content="Encode the taste once. Let AI do the repetition. The design work behind a documentary photography studio in Malta." />
 <meta property="og:image" content="docs/assets/hero.png" />
@@ -211,7 +211,7 @@ footer.fnote{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);
       <div class="cell"><span class="n">01</span><h4>The website</h4><p>A documentary brand that reads as a warm archive caught on film.</p></div>
       <div class="cell"><span class="n">02</span><h4>The design system</h4><p>One file that holds every colour, type and motion decision, with a copy-ready standard at the end.</p></div>
       <div class="cell"><span class="n">03</span><h4>PetrusCMS</h4><p>A database-free content manager built into the site, so the owner edits in place and nothing depends on a platform.</p></div>
-      <div class="cell"><span class="n">04</span><h4>The card engine</h4><p>A studio that turns one spreadsheet into print-ready social cards in every format the brand uses.</p></div>
+      <div class="cell"><span class="n">04</span><h4>The social cards</h4><p>The design system at work. Write a line and it comes back as a finished card, in five formats.</p></div>
     </div>
   </section>
 
@@ -275,25 +275,25 @@ footer.fnote{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);
     <div class="piece-cta" data-reveal><a class="cta" href="docs/petruscms.md">Read how it is built <i></i></a></div>
   </section>
 
-  <!-- THE CARD ENGINE -->
+  <!-- THE SOCIAL CARDS -->
   <section>
     <figure class="plate" data-reveal>
-      <img src="docs/assets/banner-cards.png" alt="03 · The card engine — one spreadsheet in, forty on-brand cards out" width="1800" height="1013" loading="lazy" />
+      <img src="docs/assets/banner-cards.png" alt="The social cards: one design system, five formats" width="1800" height="1013" loading="lazy" />
     </figure>
     <div class="prose after" data-reveal>
-      <p>Social posting is where a brand usually erodes, one off-template graphic at a time. The card engine removes that drift. It is a studio that reads one spreadsheet and lays out finished cards on the brand's real canvas.</p>
+      <p>Social posting is where a brand usually erodes, one off-template graphic at a time. Here the design system does the laying out, so the drift never starts. Write a line and it comes back as a finished card on the brand's real canvas.</p>
     </div>
     <figure class="plate" data-reveal>
-      <img src="docs/assets/diagram-pipeline.png" alt="Card engine pipeline: one spreadsheet in, forty on-brand cards out" width="1824" height="832" loading="lazy" />
-      <figcaption>one spreadsheet in · forty on-brand cards out</figcaption>
+      <img src="docs/assets/diagram-pipeline.png" alt="How a card is made: one line in, five formats out" width="1824" height="832" loading="lazy" />
+      <figcaption>one line in · five formats out</figcaption>
     </figure>
     <div class="prose after" data-reveal>
-      <p>The content is a single TSV. Forty lines today, across five themes and six card types, from short quotes to questions, field notes and calls to action. The renderer draws each line on a true 1080 pixel canvas and refits the headline so it never overflows. At the render step a few controls switch the output without touching the words: five aspect ratios, seven brand backgrounds, four layouts, a vignette toggle. Export gives a single card or the whole set as a zip, with the fonts embedded so the files look right anywhere.</p>
+      <p>There are forty lines today, across five themes and six card types, from short quotes to questions, field notes and calls to action. The renderer draws each one on a true 1080 pixel canvas and refits the headline so it never overflows. At the render step a few controls switch the output without touching the words: five aspect ratios, seven brand backgrounds, four layouts, a vignette toggle. Export gives a single card or the whole set as a zip, with the fonts embedded so the files look right anywhere.</p>
       <p>The same renderer drives the studio preview and the export, so what you arrange is exactly what ships. It also produced every banner on this page, which is the cleanest test of the tool that there is.</p>
     </div>
     <figure class="plate" data-reveal>
       <img src="docs/assets/gallery.png" alt="A round-robin of generated cards across themes, backgrounds and layouts" width="1824" height="938" loading="lazy" />
-      <figcaption>card engine · generated output</figcaption>
+      <figcaption>social cards · generated output</figcaption>
     </figure>
     <div class="piece-cta" data-reveal><a class="cta" href="cards/index.html">Try the card studio <i></i></a></div>
   </section>
@@ -308,7 +308,7 @@ footer.fnote{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);
       <div class="docbody"><div class="tree">.
 ├── <span class="dir">README.md</span>
 ├── LICENSE
-├── <span class="dir">cards/</span>                  <span class="cmt">the card engine (open it in a browser)</span>
+├── <span class="dir">cards/</span>                  <span class="cmt">the card studio (open it in a browser)</span>
 │   ├── index.html
 │   ├── app.js
 │   ├── styles.css
