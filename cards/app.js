@@ -537,6 +537,27 @@
     await document.fonts.ready;
   }
 
+  /* Safari draws the card before the photo and logo inside it are decoded, so the first drawing has neither.
+     Draw the same picture again until two drawings in a row come out alike, three at the least. */
+  async function paintInSafari(card, options){
+    const pic = new Image();
+    pic.src = await window.htmlToImage.toSvg(card, options);
+    await pic.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = options.width; canvas.height = options.height;
+    const ctx = canvas.getContext("2d");
+    let blob = null;
+    for (let n = 1, last = -1; n <= 10; n++){
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(pic, 0, 0, canvas.width, canvas.height);
+      blob = await new Promise(r=>canvas.toBlob(r, "image/png"));
+      if (n > 2 && blob && blob.size === last) break;
+      last = blob ? blob.size : -1;
+      await new Promise(r=>setTimeout(r, 60));
+    }
+    return blob;
+  }
+
   async function cardToBlob(d, i){
     const HTI = window.htmlToImage;
     const H = RATIOS[state.ratio], bg = bgFor(d, i);
@@ -564,7 +585,7 @@
       autofit(card);
       const options = { width:1080, height:H, pixelRatio:1, cacheBust:true };
       if (fontEmbedCSS) options.fontEmbedCSS = fontEmbedCSS;
-      return await HTI.toBlob(card, options);
+      return await (/apple/i.test(navigator.vendor) ? paintInSafari(card, options) : HTI.toBlob(card, options));
     } finally { stage.remove(); }
   }
   function downloadBlob(blob, name){
